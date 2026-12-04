@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+
 app = FastAPI(title="API KRS")
 
 DATA: list[dict] = [
@@ -13,6 +14,16 @@ DATA: list[dict] = [
 @app.get("/")
 def beranda():
     return {"pesan": "API KRS berjalan"}
+
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A)
 # TODO 2: GET /matkul/{kode}, 404 bila tidak ada
