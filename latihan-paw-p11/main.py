@@ -51,6 +51,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.post("/matkul", response_model=MatkulOut, status_code=201)
+def tambah(m: MatkulIn):
+    for item in DATA:
+        if item["kode"] == m.kode:
+            raise HTTPException(status_code=409,
+                                detail="Kode mata kuliah sudah ada")
+    baru = m.model_dump()
+    DATA.append(baru)
+    return baru
+
 # TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A)
 # TODO 2: GET /matkul/{kode}, 404 bila tidak ada
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
