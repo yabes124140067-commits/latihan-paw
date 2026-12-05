@@ -15,6 +15,11 @@ DATA: list[dict] = [
 def beranda():
     return {"pesan": "API KRS berjalan"}
 
+@app.get("/matkul")
+def daftar(sks: int | None = None, batas: int = 12):
+    hasil = [m for m in DATA if sks is None or m["sks"] == sks]
+    return hasil[:batas]
+
 from fastapi.middleware.cors import CORSMiddleware
 
 app.add_middleware(
