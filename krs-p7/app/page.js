@@ -1,25 +1,33 @@
 "use client";
-// TODO 1.2: tampilkan 3 + (A mod 3) KartuMatkul dengan map dan key
-// TODO 2: tombol Ambil mata kuliah, total SKS di atas, batas 20 + B SKS (butuh "use client")
-// TODO 3: ganti array tetap dengan data dari /matkul.json (useEffect, teks memuat, pesan gagal)
-import { useEffect } from "react";
+
+import { useEffect, useState } from "react";
 import KartuMatkul from "../components/KartuMatkul";
 
-const matkul = [
-  { kode: "IF25-22014", nama: "Pengembangan Aplikasi Web", sks: 3 },
-];
-
 export default function Beranda() {
+  const [matkul, setMatkul] = useState([]);
+  const [status, setStatus] = useState("memuat");
+
   useEffect(() => {
-    fetch("http://localhost:8000/")
-      .then((res) => res.json())
-      .then((data) => console.log("Dari FastAPI:", data))
-      .catch((err) => console.error("Error fetch:", err));
+    fetch("http://127.0.0.1:8000/matkul")
+      .then((res) => {
+        if (!res.ok) throw new Error("Gagal");
+        return res.json();
+      })
+      .then((data) => {
+        setMatkul(data);
+        setStatus("selesai");
+      })
+      .catch(() => setStatus("gagal"));
   }, []);
 
   return (
     <main>
       <h1>Mata kuliah</h1>
+      {status === "memuat" && <p>Memuat...</p>}
+      {status === "gagal" && <p>Gagal mengambil data dari server.</p>}
+      {matkul.map((m) => (
+        <KartuMatkul key={m.kode} {...m} />
+      ))}
     </main>
   );
 }
