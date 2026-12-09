@@ -61,9 +61,13 @@ export default function Ringkas() {
       const data = await res.json();
       setHasil(data);
       setDraf(data.poin.join("\n"));
-    } catch (err) {
+        } catch (err) {
       if (err.name !== "AbortError") {
-        setGalat(err.message || "Terjadi kesalahan.");
+        setGalat(
+          err instanceof TypeError
+            ? "Tidak dapat menghubungi server. Pastikan API menyala."
+            : err.message || "Terjadi kesalahan."
+        );
       }
     } finally {
       clearInterval(jam.current);
